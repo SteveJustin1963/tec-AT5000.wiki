@@ -13,22 +13,28 @@ In Australia, there are strict laws and regulations regarding spam and telemarke
 - https://www.acma.gov.au/spam-and-telemarketing
 
 ## There are several different types of autodialers, each with their own unique features and capabilities:
+- Predictive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers. They are designed to increase the efficiency of telemarketing campaigns by reducing the amount of time operators spend waiting for someone to answer the phone.
+- Preview dialers: These dialers allow operators to view the information about a call before it is connected, allowing them to tailor their pitch to the specific needs and interests of the recipient.
+- Power dialers: These dialers automatically place calls and move on to the next call in the list once the recipient hangs up, allowing operators to handle a higher volume of calls in a shorter amount of time. round robin phone line extension select
+- Progressive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers, but they also allow operators to work on other tasks while waiting for a call to be connected.
+- Hosted dialers: These dialers are hosted and managed by a third party, and can be accessed remotely by operators using a web browser or app. This allows companies to set up a call center without the need for on-site hardware.
 
-Predictive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers. They are designed to increase the efficiency of telemarketing campaigns by reducing the amount of time operators spend waiting for someone to answer the phone.
+## LX20LYA - voice audio module 
+the voice audio module can record an audio message via a microphone and its subsequent playback into a loudspeaker or phone line. 
+The message length is a maximum of 20s, at a sampling frequency of 3.2 kHz. This can be set using the R0SC resistor. The best
+recording quality is 8kHz when sampling, the recording length is then 8s. 
+We need to add a electret microphone, loudspeaker, button and or switch control, resistors, capacitors and LED for signaling the recording status. 
+The power supply is 2.7V ~ 4.7V, ok from batteries, ie 3 AAA's or button cells.
+![](https://github.com/SteveJustin1963/tec-AT5000/blob/master/docs/vmc1.png)
 
-Preview dialers: These dialers allow operators to view the information about a call before it is connected, allowing them to tailor their pitch to the specific needs and interests of the recipient.
+## Iterate
+- learn how dtmf is done 
+  - on the pic chip
+  - on the z80, 
+  - in the monitor code; makes tones a well as some games. 
+  - generating it and detecting it are two diff things.
+- dialin with a mobile phone (or radio) then send dtmf that is deocoded for control
 
-Power dialers: These dialers automatically place calls and move on to the next call in the list once the recipient hangs up, allowing operators to handle a higher volume of calls in a shorter amount of time. round robin phone line extension select
-
-Progressive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers, but they also allow operators to work on other tasks while waiting for a call to be connected.
-
-Hosted dialers: These dialers are hosted and managed by a third party, and can be accessed remotely by operators using a web browser or app. This allows companies to set up a call center without the need for on-site hardware.
-
-
- ## Iterate
-- dialin with a mobile and send dtmf that is deocoded for control
-- dtmf can be used for radio
-- learn how dtmf is done on the pic, see how its done on the z80, the monitor makes tones a well as some games. generating it and detecting it are two diff things.
 
 
  
