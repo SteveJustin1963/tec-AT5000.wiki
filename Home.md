@@ -25,9 +25,9 @@ The primary function of this simple program is to demonstrate how to retrieve nu
 
 An unfamiliar instruction used in this program is JRNC, which stands for "Jump Relative if the Carry flag is NOT SET." When the preceding instruction is a 'COMPARE,' it can be helpful to substitute the term 'BORROW' for carry, making it easier to understand. This is because the compare instruction subtracts the data byte from the accumulator, and if a borrow is required, the carry flag is SET.
 
-```
-PHONE DIALLER - Part I 
 
+## code PHONE DIALLER - Part I 
+```
 org     0800
 
 start   LD D, 08    ; The first 8 memory locations are cleared so that the program
@@ -84,7 +84,107 @@ The program retrieves the data at the first memory location into register A, out
 
 The program increments to the next location, decrements the loop register (D), and jumps back to the start of the loop if D is not zero. If D is zero, indicating the end of the loop, the program jumps back to the start to look for a new key.
 
-## PHONE DIALLER - Part 2
+## code PHONE DIALLER - Part 2
+```
+.org 0x0800
+
+main:
+LD D,0x20
+CALL CLEAR
+LD HL, 0x0907
+LD A,I
+CP 0x0A
+JR NC,0x0820
+INC HL
+LD DE,0x08A5
+ADD A,E
+LD E,A
+CALL SHIFT
+LD A,(DE)
+LD (HL),A
+LD (0x0905),A
+LD A,0xFF
+LD I,A
+CP 0x0E
+LR Z,0x002A 
+CALL SCAN
+JR 0x0808
+INC HL
+LD (HL),A
+LD D,0x06
+CALL CLEAR
+LD HL,0x0907
+LD A,(HL)
+LD D,0x20
+INC HL
+CP 0x0E
+JR Z,0x0849
+LD (0x0905),A
+CALL SCAN
+DEC D
+JR NZ,0x083E
+CALL SHIFT
+JR 0x0833
+LD E,0x02
+LD D,0x20
+CALL SCAN
+DEC D
+JR NZ,0x084D
+CALL SHIFT
+DEC E
+JR NZ,0x084B
+JR 0x0830
+
+clear:
+XOR A
+LD HL,0x0900
+LD (HL),A
+INC HL 
+DEC D 
+JR NZ, 0x085F 
+RETURN
+
+shift:
+LD B,0xO7
+LD IX,0xO8FF
+LD A,(IX + 0x01)
+LD (IX + 0x00),A
+INC IX
+DEC B
+JR NZ,0x086B 
+RETURN
+
+
+scan:
+PUSH HL
+PUSH DE
+LD C,0x20
+LD HL,0x0900
+LD D,0x06
+LD B,0x80
+LD A,(HL)
+OUT (0x02),A
+LD A,C
+OUT (0x01),A
+RRC C
+DJNZ 0x088A
+XOR A
+OUT (0x01),A
+INC HL
+LD A,I
+CP 0x0C
+JR Z,0x089C
+DEC D
+JR NZ,0x0880
+POP DE
+POP HL
+RETURN
+POP DE
+POP HL
+LD A,FF
+LD I,A
+JP 0x0800
+```
 
 The second part of the Phone Dialler program takes a different approach and introduces new features. This program allows for the input of a string of digits of any length and remembers them for recall after the 'E' (END) key is pressed. The 'C' button can be pressed at any time to clear the display. When the desired number has been entered, pressing the 'E' button blanks the display, and the numbers reappear from the right side of the display, shifting across to the left. Before the numbers start again, three empty spaces are created.
 
