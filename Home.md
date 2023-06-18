@@ -1,6 +1,6 @@
 
 
-## from the magazie "Dialer" software TE14-pg16 
+## "Dialer"  TE14-pg16 
 
 The following three to four pages explore the development of a Telephone Dialer concept, which possesses the capability to store approximately 30 to 40 names and corresponding phone numbers. The dialer includes features such as dialing functionality and auto redial. It is important to note that this concept is solely a program of ideas, and the output is conveyed through tones emitted from a speaker.
 
@@ -85,6 +85,7 @@ The program retrieves the data at the first memory location into register A, out
 The program increments to the next location, decrements the loop register (D), and jumps back to the start of the loop if D is not zero. If D is zero, indicating the end of the loop, the program jumps back to the start to look for a new key.
 
 ## code PHONE DIALLER - Part 2
+
 ```
 .org 0x0800
 
@@ -216,13 +217,19 @@ The CLEAR function is incorporated within the SCAN routine to allow for instant 
 
 
 ## TE-Dial-Alarm-2
+bla bla
+xxxxxxxxxxxxxxxx
+xxxxxxxxxxx
+
+xxxxxxxxxxx
+xxxxxxxxxxx
 
 
 
 
 
 
-## A telephone autodialler 
+## definition - telephone autodialler 
 is a device or system that can automatically place telephone calls and typically includes features such as the ability to store a list of phone numbers, play a recorded message or series of messages, and provide options for the recipient to interact with the call, such as by pressing a key to hear more information or transfer to a live operator. Autodiallers are often used for mass communication purposes, such as for emergency alerts, political campaigns, or telemarketing. They can also be used in a business setting to automate calls to customers or clients.
 
 
@@ -234,7 +241,9 @@ In Australia, there are strict laws and regulations regarding spam and telemarke
 - Telecommunications (Telemarketing and Research Calls) Industry Standard 2017
 - https://www.acma.gov.au/spam-and-telemarketing
 
-## There are several different types of autodialers, each with their own unique features and capabilities:
+## types of autodialers
+
+There are several different types of autodialers, each with their own unique features and capabilities:
 - Predictive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers. They are designed to increase the efficiency of telemarketing campaigns by reducing the amount of time operators spend waiting for someone to answer the phone.
 - Preview dialers: These dialers allow operators to view the information about a call before it is connected, allowing them to tailor their pitch to the specific needs and interests of the recipient.
 - Power dialers: These dialers automatically place calls and move on to the next call in the list once the recipient hangs up, allowing operators to handle a higher volume of calls in a shorter amount of time. round robin phone line extension select
@@ -260,20 +269,3 @@ The power supply is
 
 ![](https://github.com/SteveJustin1963/tec-AT5000/blob/master/docs/vmc1.png)
 
-## Iterate
-- learn how dtmf is done 
-  - on the pic chip
-  - on the z80, 
-  - in the monitor code; makes tones a well as some games. 
-  - generating it and detecting it are two diff things.
-- dialin with a mobile phone (or radio) then send dtmf that is deocoded for control
-
-
-
- 
-## Ref
-- http://www.talkingelectronics.com/projects/Elektor/Dial%20Alarm-2/DialAlarm-2.html
-- pg16  https://github.com/SteveJustin1963/tec-BOOKS/blob/master/TE/Mag/talking_electronics_14.pdf
-- https://www.youtube.com/watch?v=9rh50BSv_CE
-
-![](https://github.com/SteveJustin1963/tec-AT5000/blob/master/pics/feds.png)
