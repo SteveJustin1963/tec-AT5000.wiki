@@ -1,234 +1,3 @@
-
-
-## "Dialer"  TE14-pg16 
-
-The following three to four pages explore the development of a Telephone Dialer concept, which possesses the capability to store approximately 30 to 40 names and corresponding phone numbers. The dialer includes features such as dialing functionality and auto redial. It is important to note that this concept is solely a program of ideas, and the output is conveyed through tones emitted from a speaker.
-
-Due to the ambitious nature of the concept, it has been divided into three distinct sections. Each section delineates a standalone program that increases in complexity, culminating in a complete design in the third section.
-
-## PHONE DIALLER PROGRAM 1.
-The first program serves as a relatively simple introduction. It demonstrates the process of obtaining numerical input from the keyboard and subsequently displaying it on the screen.
-
-In the second program, two additional function buttons, namely 'C' and 'E,' are introduced. The 'C' button serves to clear the screen, while the 'E' button denotes the conclusion of inputting a phone number.
-
-The third program represents a significant increase in complexity compared to its predecessors. It incorporates a broader range of features and is designed to keep track of multiple variables and information.
-
-It is emphasized that each program has been created from scratch, as it is challenging to modify an existing program. The recommended approach is to type each of these programs into the TEC (presumably a device or software) and diligently study their functioning, thereby facilitating a comprehensive understanding of their operations.
-
-In the first program of the Phone Dialer, certain limitations are present. The program can only display up to six digits on the TEC screen, as it lacks a scrolling feature. As numbers are pressed on the keyboard, they fill the screen from left to right. Once the screen is full, the program's capacity is reached.
-
-The screen buffer is located at memory address 0900, and the scan rate is determined by the value of B at addresses 082E and 082F. Adjusting the value of B and the TEC clock speed allows for increasing or reducing the scan rate.
-
-This program does not include any additional features. To enter a new number, the TEC must be reset, and the 'GO' button needs to be pressed, clearing the screen.
-
-The primary function of this simple program is to demonstrate how to retrieve numbers from the keyboard and display them on the screen.
-
-An unfamiliar instruction used in this program is JRNC, which stands for "Jump Relative if the Carry flag is NOT SET." When the preceding instruction is a 'COMPARE,' it can be helpful to substitute the term 'BORROW' for carry, making it easier to understand. This is because the compare instruction subtracts the data byte from the accumulator, and if a borrow is required, the carry flag is SET.
-
-
-## code PHONE DIALLER - Part I 
-```
-org     0800
-
-start   LD D, 08    ; The first 8 memory locations are cleared so that the program
-        XOR A       ; will come on with a blank screen. We need only 6 locations.
-        LD HL,0x0900 ; The 7th location is explained in the text. 
-L1      LD (HL),A   ; Register A is zeroed, and this value is inserted into 0900- 0907
-        INC HL      ; via the HL register, being the pointer register.   
-        DEC D 
-        JR NZ,L1 
-L2      LD A,I      ; The Index register contains the value of the key
-        CP 0x0A       ; Compare the accumulator with 0A
-        JR NC, B2   ; Jump relative if the key is A or higher
-        LD DE,0x0880 ; Load DE with the start of the DISPLAY TABLE
-        ADD A,E     ; Add 80 to the key value
-        LD E,A      ; Load the result back into E. DE will point to a table-byte
-        LD HL,0x0900  ; Load HL with the start of memory
-B1      LD A,(HL)   ; Look for the first blank memory location by loading the value
-        CP 0x00       ; pointed to by HL into the accumulator and comparing with
-        JR Z, F   ; zero until a blank location is found. 
-        INC HL 
-        JR B1
-F       LD A,(DE)   ; When found, load A with the byte pointed to by DE. 
-        LD (HL),A   ; Load the table value into the blank memory location.
-B2      LD A, 0xFF     ; Change the value of the index register by loading it with FF so
-        LD I,A      ; that we can detect the same or another button.
-        LD C,0x20     ; Start the scan at the left-hand end of the display. 
-        LD HL,0x0900  ; Load HL with the start of memory
-        LD D,0x06     ; Load D with 06 for 6 loops of the program
-L3      LD B,0x00     ; Load B with delay value for turning ON each digit. 
-        LD A,(HL)   ; Load the data at the first memory location into A.  
-        OUT (02),A  ; Output to the segment port
-        LD A,C      ; Load C into A
-        OUT (01),A  ; Output to the cathode port
-        RRC C       ; Rotate register C right to access the 2nd display 
-        DJNZ L3     ; Create a short delay to display the digit
-        XOR A       ; Zero A
-        OUT (01),A  ; Output to the cathode port to turn the display OFF
-        INC HL      ; Increment to the next location
-        DEC D       ; Decrement the loop register
-        JR NZ, L3   ; Jump to the start of the loop if D is not zero
-        JR L2       ; Jump to the start of the program if D is zero and look for a new key
-```
-The program starts by clearing the first 8 memory locations to ensure a blank screen display, although only 6 locations are necessary. Register A is set to zero, and this value is stored in memory locations 0900-0907. The program then compares the value in the accumulator (A) with OA (hexadecimal 10) to determine the key value.
-
-If the key value is A or higher, the program jumps to a different section. Otherwise, the program loads the DE register with the start of the display table. The program proceeds to find the first available blank memory location by iterating through memory and checking for a zero value. Once a blank location is found, the key value is increased by 80 and stored back into register E. This ensures that the DE register points to a specific table byte.
-
-Next, the program loads HL with the start of memory and searches for the blank memory location. When found, the byte pointed to by DE is loaded into register A, and the table value is stored in the blank memory location.
-
-To detect the same or a different button, the index register is modified by loading it with FF (hexadecimal) so that subsequent button presses can be identified.
-
-The scanning process begins at the left end of the display. HL is loaded with the start of memory, and the program initializes D with 06 to indicate six loops of the program. The delay value for turning on each digit is stored in register B.
-
-The program retrieves the data at the first memory location into register A, outputs it to the segment port, and loads C into A to output it to the cathode port. Register C is rotated right to access the second display, creating a short delay to display the digit. Register A is then zeroed, and the program outputs to the cathode port to turn off the display.
-
-The program increments to the next location, decrements the loop register (D), and jumps back to the start of the loop if D is not zero. If D is zero, indicating the end of the loop, the program jumps back to the start to look for a new key.
-
-## code PHONE DIALLER - Part 2
-
-```
-.org 0x0800
-
-main:
-LD D,0x20
-CALL CLEAR
-LD HL, 0x0907
-LD A,I
-CP 0x0A
-JR NC,0x0820
-INC HL
-LD DE,0x08A5
-ADD A,E
-LD E,A
-CALL SHIFT
-LD A,(DE)
-LD (HL),A
-LD (0x0905),A
-LD A,0xFF
-LD I,A
-CP 0x0E
-LR Z,0x002A 
-CALL SCAN
-JR 0x0808
-INC HL
-LD (HL),A
-LD D,0x06
-CALL CLEAR
-LD HL,0x0907
-LD A,(HL)
-LD D,0x20
-INC HL
-CP 0x0E
-JR Z,0x0849
-LD (0x0905),A
-CALL SCAN
-DEC D
-JR NZ,0x083E
-CALL SHIFT
-JR 0x0833
-LD E,0x02
-LD D,0x20
-CALL SCAN
-DEC D
-JR NZ,0x084D
-CALL SHIFT
-DEC E
-JR NZ,0x084B
-JR 0x0830
-
-clear:
-XOR A
-LD HL,0x0900
-LD (HL),A
-INC HL 
-DEC D 
-JR NZ, 0x085F 
-RETURN
-
-shift:
-LD B,0xO7
-LD IX,0xO8FF
-LD A,(IX + 0x01)
-LD (IX + 0x00),A
-INC IX
-DEC B
-JR NZ,0x086B 
-RETURN
-
-
-scan:
-PUSH HL
-PUSH DE
-LD C,0x20
-LD HL,0x0900
-LD D,0x06
-LD B,0x80
-LD A,(HL)
-OUT (0x02),A
-LD A,C
-OUT (0x01),A
-RRC C
-DJNZ 0x088A
-XOR A
-OUT (0x01),A
-INC HL
-LD A,I
-CP 0x0C
-JR Z,0x089C
-DEC D
-JR NZ,0x0880
-POP DE
-POP HL
-RETURN
-POP DE
-POP HL
-LD A,FF
-LD I,A
-JP 0x0800
-```
-
-The second part of the Phone Dialler program takes a different approach and introduces new features. This program allows for the input of a string of digits of any length and remembers them for recall after the 'E' (END) key is pressed. The 'C' button can be pressed at any time to clear the display. When the desired number has been entered, pressing the 'E' button blanks the display, and the numbers reappear from the right side of the display, shifting across to the left. Before the numbers start again, three empty spaces are created.
-
-In this program, the concept of control keys is introduced, along with the need for subroutines to handle repetitive sequences. As programs become more complex, the length increases due to additional housekeeping tasks. Housekeeping involves tasks such as detecting button presses or determining the end of a sequence.
-
-One of the primary requirements of the program is to keep the displays illuminated. This means that the SCAN routine is frequently called, and it often serves as a suitable location to incorporate housekeeping tasks.
-
-To ensure immediate responsiveness, keys need to be checked during the SCAN loop, specifically during the innermost loop, as this loop runs most frequently.
-
-To understand the program's behavior and specific locations, it is recommended to type it into the TEC and run it. By changing some of the memory locations and observing the results, one can gain a better understanding of the program's functioning.
-
-## HOW THE PROGRAM WORKS
-The program utilizes two memory areas. The first is the Display Buffer, consisting of 6 locations from 0900 to 0905. The Display Buffer is responsible for storing the digits to be displayed. The second memory area, starting from 0907 onwards, is called the Memory Area. It is an open-ended area where the program stores any number of digits as required.
-
-The SCAN ROUTINE, located at memory address 0877, examines the Display Buffer locations and outputs their values onto the displays. The remainder of memory, starting from 0907, holds the stored digits.
-
-Initially, the program sets aside one blank location, 0906. Its purpose will be explained later. As each number is entered, it is stored in the Memory Area starting from 0907. The HL register pair keeps track of the next available location in the Memory Area.
-
-Simultaneously, the number is displayed by outputting it onto the display. However, before that, a SHIFT ROUTINE is called. This routine shifts each digit in the Display Buffer one place to the left, effectively dropping the leftmost digit out of the buffer zone. This creates an empty space at the right-hand end of the display.
-
-To generate this empty space cleverly, the program shifts the '00' in memory location 0906 into the 6th buffer location. Then, the current key value is loaded into the buffer zone at position six, and the program resumes the scanning process, looking for the 'end of number' signal, which is triggered by pressing the 'E' button.
-
-Once the 'end of number' signal is detected, memory is incremented by one location, and the 'E' value is inserted. The displays are then cleared. The program retrieves the first digit at 0907 and places it in the 6th position of the buffer area. The SHIFT ROUTINE is called, and the next memory value is placed in the 6th buffer location.
-
-Before each new value is loaded into the buffer area, it is compared with OE (hexadecimal for 14) to detect the 'end of message' signal. When 'E' is detected, three blank locations are created, and the message starts again.
-
-The CLEAR function is incorporated within the SCAN routine to allow for instant detection. As the display scan must be running at all times to keep the displays illuminated, including the CLEAR function ensures its immediate responsiveness.
-
-
-
-## TE-Dial-Alarm-2
-bla bla
-xxxxxxxxxxxxxxxx
-xxxxxxxxxxx
-
-xxxxxxxxxxx
-xxxxxxxxxxx
-
-
-
-
-
-
 ## definition - telephone autodialler 
 is a device or system that can automatically place telephone calls and typically includes features such as the ability to store a list of phone numbers, play a recorded message or series of messages, and provide options for the recipient to interact with the call, such as by pressing a key to hear more information or transfer to a live operator. Autodiallers are often used for mass communication purposes, such as for emergency alerts, political campaigns, or telemarketing. They can also be used in a business setting to automate calls to customers or clients.
 
@@ -268,4 +37,76 @@ The power supply is
 - 2.7V ~ 4.7V, ok from batteries, ie 3 AAA's or button cells.
 
 ![](https://github.com/SteveJustin1963/tec-AT5000/blob/master/docs/vmc1.png)
+
+
+## "Dialer"  TE14-pg16 
+
+### **Summary of the Phone Dialer Section**
+The **Phone Dialer** project from *Talking Electronics No. 14* describes a **Z80-based telephone dialer** that can store and dial phone numbers using **DTMF (Dual-Tone Multi-Frequency) tones**. 
+
+#### **Key Features**
+1. **Stores 30-40 Names and Numbers**  
+   - Users can input and save phone numbers along with names.
+   - Stored numbers can be quickly retrieved for dialing.
+
+2. **Dialing Facility & Auto Redial**  
+   - The dialer generates **DTMF tones** to simulate keypresses on a telephone keypad.
+   - It can **automatically redial** a busy number after a set delay.
+
+3. **Three-Stage Program Development**
+   - **Stage 1:** Basic program to accept digits from the keyboard and display them.
+   - **Stage 2:** Adds function keys (`C` for clear, `E` to indicate end of input).
+   - **Stage 3:** Fully functional version that stores numbers in memory and manages dialing.
+
+4. **User Interaction**
+   - The user selects an **Index Number (00-36)** to store a contact.
+   - After storing a number, pressing `D` initiates dialing.
+   - `C` resets memory and allows new entries.
+   - `E` marks the end of input and scrolls stored numbers.
+
+5. **DTMF Tone Generation**
+   - The program outputs **DTMF tones via a speaker** for dialing.
+   - A **pause** is inserted between digits for proper tone recognition.
+   - The tones are stored as **lookup table values** and converted into beeps.
+
+6. **Memory Structure**
+   - Uses **RAM** (read/write mode) to retain phone numbers.
+   - A **display buffer** (0900h - 0A85h) is used to manage screen output.
+   - The **scan routine** continuously updates the display.
+
+7. **Potential Enhancements**
+   - Includes suggestions for **auto-redial** after a failed attempt.
+   - Proposes optimizing the program with more efficient code structures.
+
+### **Conclusion**
+This **Z80 phone dialer** is a complete **DTMF tone generator and dialer** with memory storage. It provides a **functional example of how a microprocessor can be used for telephone automation**. Would you like to see the original **assembly code** from the document? 🚀
+
+Yes, the **Phone Dialer** program in *Talking Electronics No. 14* does generate **DTMF tones** using the **Z80 CPU**. It outputs dialing pulses as **beeps** through a speaker, effectively creating DTMF signals. The program includes routines to:
+- Convert **stored phone numbers** into tone sequences.
+- Produce **timed beeps** corresponding to the digits.
+- Implement a **pause** between tones for accurate dialing.
+
+However, it is a **simplified tone-based approach**, not a full DTMF encoder with precise sine-wave synthesis. Would you like me to extract the actual Z80 assembly code for the dialing routine? 🚀
+
+No, the **Z80 phone dialer** program in *Talking Electronics No. 14* does **not generate two tones simultaneously**. It outputs **a single tone at a time** through a speaker, which means it lacks true **DTMF (Dual-Tone Multi-Frequency) generation**.
+
+### **Why Can't It Produce Two Tones at Once?**
+1. **DTMF requires simultaneous low and high frequencies** (e.g., 697 Hz & 1209 Hz for the digit "1").
+2. **The Z80 lacks built-in sine wave generation** and is limited to simple square wave output.
+3. **This program appears to output a series of single-frequency tones**, likely **pulse dialing** rather than **DTMF**.
+
+### **How to Modify It for DTMF**
+To generate true **DTMF tones**, you would need:
+✅ **Two square wave generators** running at different frequencies.  
+✅ A **mixer circuit** to combine them.  
+✅ Better still, a **DTMF encoder IC** (e.g., **UM91214** or **MT8870**).  
+
+Would you like a Z80 assembly routine that **simultaneously outputs two frequencies**? 🚀🔊
+
+## TE-Dial-Alarm-2
+
+
+
+
+
 
