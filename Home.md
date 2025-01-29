@@ -1,8 +1,8 @@
-## definition - telephone autodialler 
+# Telephone autodialler 
 is a device or system that can automatically place telephone calls and typically includes features such as the ability to store a list of phone numbers, play a recorded message or series of messages, and provide options for the recipient to interact with the call, such as by pressing a key to hear more information or transfer to a live operator. Autodiallers are often used for mass communication purposes, such as for emergency alerts, political campaigns, or telemarketing. They can also be used in a business setting to automate calls to customers or clients.
 
 
-## Warning and compliance 
+# Warning and compliance 
 In Australia, there are strict laws and regulations regarding spam and telemarketing, including the use of autodialers. These regulations apply to both domestic and international enterprises and companies using calls as part of their sales strategy must comply with them. The Do Not Call Registry is a government service that prohibits unsolicited calls and telemarketers and sales representatives must stop all forms of contact with registered individuals within 30 days. The Privacy Act 1988 and the Do Not Call Register Act 2006 also regulate the use of autodialers for telemarketing purposes and telemarketers who use them without consent may face fines of up to AUD 1.8 million for corporations and AUD 360,000 for individuals. It is important for companies using autodialers in Australia to ensure they are following these regulations and obtaining the necessary consent from recipients before making calls. 
 - https://en.wikipedia.org/wiki/Auto_dialer
 - Spam Act 2003
@@ -10,7 +10,7 @@ In Australia, there are strict laws and regulations regarding spam and telemarke
 - Telecommunications (Telemarketing and Research Calls) Industry Standard 2017
 - https://www.acma.gov.au/spam-and-telemarketing
 
-## types of autodialers
+# types of autodialers
 
 There are several different types of autodialers, each with their own unique features and capabilities:
 - Predictive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers. They are designed to increase the efficiency of telemarketing campaigns by reducing the amount of time operators spend waiting for someone to answer the phone.
@@ -19,7 +19,7 @@ There are several different types of autodialers, each with their own unique fea
 - Progressive dialers: These dialers automatically place calls and connect them to a live operator once the recipient answers, but they also allow operators to work on other tasks while waiting for a call to be connected.
 - Hosted dialers: These dialers are hosted and managed by a third party, and can be accessed remotely by operators using a web browser or app. This allows companies to set up a call center without the need for on-site hardware.
 
-## LX20LYA - voice audio module 
+# LX20LYA - voice audio module 
 the voice audio module can record an audio message via a microphone and its subsequent playback into a loudspeaker or phone line. 
 The message length is a 
 - maximum of 20s, at a sampling frequency of 3.2 kHz. 
@@ -39,7 +39,7 @@ The power supply is
 ![](https://github.com/SteveJustin1963/tec-AT5000/blob/master/docs/vmc1.png)
 
 
-## "Dialer"  TE14-pg16 
+# "Dialer"  TE14-pg16 
 
 ### **Summary of the Phone Dialer Section**
 The **Phone Dialer** project from *Talking Electronics No. 14* describes a **Z80-based telephone dialer** that can store and dial phone numbers using **DTMF (Dual-Tone Multi-Frequency) tones**. 
@@ -103,7 +103,11 @@ To generate true **DTMF tones**, you would need:
 
 Would you like a Z80 assembly routine that **simultaneously outputs two frequencies**? 🚀🔊
 
-## TE-Dial-Alarm-2
+
+
+
+
+# TE-Dial-Alarm-2
 
 
 
