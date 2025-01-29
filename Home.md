@@ -110,7 +110,71 @@ Would you like a Z80 assembly routine that **simultaneously outputs two frequenc
 
 # TE-Dial-Alarm-2
 
+### **Summary of the Dial Alarm-2 DTMF System**
 
+The **Dial Alarm-2** project is a **microcontroller-based telephone dialer** that uses **DTMF (Dual-Tone Multi-Frequency) signaling** to dial phone numbers and send alarm notifications. It is designed around the **PIC16F628A microcontroller** and has several key functions:
+
+---
+
+### **1. How the System Works**
+1. **Triggering the Alarm:**
+   - The system is **normally idle** and waiting for a trigger.
+   - A **low or high trigger pulse** (from a reed switch, PIR sensor, or other input) starts the alarm sequence.
+
+2. **Dialing a Phone Number:**
+   - The microcontroller retrieves **pre-stored phone numbers** from **EEPROM**.
+   - It **generates DTMF tones** for each digit and sends them down the phone line.
+   - If the **first number is not answered**, the system **tries a second number**.
+
+3. **DTMF Tone Generation:**
+   - Each phone digit is encoded as **two simultaneous sine waves** (low and high frequency).
+   - The **PIC microcontroller outputs square waves** that are **shaped into sine waves** using an **RC filter**.
+   - The shaped **DTMF tones are transmitted** to the telephone line.
+
+4. **Alarm Notification ("Hee Haw" Sound):**
+   - Once the call is answered, the system plays a **"Hee Haw" alarm tone** to alert the receiver.
+   - This serves as a warning that the alarm has been triggered.
+
+5. **Live Audio Monitoring:**
+   - The system **activates a high-gain microphone amplifier**.
+   - The recipient can **listen to the room's audio** through the phone line.
+   - If the receiver determines it's a false alarm, they can **send a DTMF tone to deactivate the alarm**.
+
+6. **DTMF Tone Detection (Turn Off Feature):**
+   - The system **listens for a DTMF tone** from the receiver.
+   - If a valid tone is detected, it **shuts down the alarm**.
+
+7. **Redialing Routine:**
+   - If no answer is received, the system **redials the same numbers** up to two more times before shutting down.
+
+---
+
+### **2. Key Hardware Components**
+- **PIC16F628A Microcontroller:** Handles **DTMF generation**, **alarm logic**, and **phone control**.
+- **DTMF Wave-Shaping Circuit:** Converts **square waves into sine waves** for accurate telephone transmission.
+- **Optocoupler (4N24):** Used to **interface the microcontroller with the phone line** safely.
+- **High-Gain Audio Amplifier:** Captures **room sounds** and transmits them via the phone line.
+- **Trigger Inputs:** Accepts **sensor inputs** (e.g., reed switches, PIR motion detectors).
+- **EEPROM Storage:** Stores **phone numbers** for dialing.
+
+---
+
+### **3. Software (Firmware) Features**
+- Uses **EEPROM to store phone numbers**.
+- Implements **timing loops** for precise DTMF tone duration.
+- Supports **manual programming of phone numbers** via buttons.
+- Contains a **DTMF decoding routine** to listen for deactivation signals.
+
+---
+
+### **4. Can This Be Used for Bus-Controlled DTMF?**
+✅ **YES, with modifications.**  
+- The **DTMF tones are generated in software**, but the **current implementation is designed for a PIC microcontroller**.
+- To **use this with a Z80** and bus control:
+  - You would need to **port the firmware** to a Z80-compatible system.
+  - Use **external logic or a DTMF chip (MT8880, UM91214, etc.)** to interface with the Z80 **data bus**.
+
+Would you like **help converting this to work with a Z80 system**? 🚀
 
 
 
